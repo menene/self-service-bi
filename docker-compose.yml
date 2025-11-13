@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  metabase:
+    image: metabase/metabase:latest
+    container_name: metabase
+    ports:
+      - "3000:3000"
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: metabase
+      MB_DB_PORT: 5432
+      MB_DB_USER: metabase
+      MB_DB_PASS: metabase_password
+      MB_DB_HOST: metabase-db
+    depends_on:
+      - metabase-db
+      - pos-database
+      - web-database
+    networks:
+      - bi-network
+    restart: always
+
+  metabase-db:
+    image: postgres:15-alpine
+    container_name: metabase-db
+    environment:
+      POSTGRES_DB: metabase
+      POSTGRES_USER: metabase
+      POSTGRES_PASSWORD: metabase_password
+    volumes:
+      - metabase-data:/var/lib/postgresql/data
+    networks:
+      - bi-network
+    restart: always
+
+  pos-database:
+    image: mariadb:10.11
+    container_name: pos-database
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: techstore_pos
+      MYSQL_USER: pos_user
+      MYSQL_PASSWORD: pos_password
+    volumes:
+      - pos-data:/var/lib/mysql
+      - ./pos-init:/docker-entrypoint-initdb.d
+    networks:
+      - bi-network
+    restart: always
+
+  web-database:
+    image: mariadb:10.11
+    container_name: web-database
+    ports:
+      - "3308:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: techstore_web
+      MYSQL_USER: web_user
+      MYSQL_PASSWORD: web_password
+    volumes:
+      - web-data:/var/lib/mysql
+      - ./web-init:/docker-entrypoint-initdb.d
+    networks:
+      - bi-network
+    restart: always
+
+networks:
+  bi-network:
+    driver: bridge
+
+volumes:
+  metabase-data:
+  pos-data:
+  web-data:
