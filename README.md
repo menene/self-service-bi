@@ -54,9 +54,7 @@ Se implementará **Metabase** como plataforma de BI para:
 ```
 ┌─────────────────────────┐     ┌─────────────────────────┐
 │   POS Database          │     │   Web Database          │
-│   (MariaDB)             │     │   (MariaDB)             │
 │   techstore_pos         │     │   techstore_web         │
-│   Puerto: 3306          │     │   Puerto: 3307          │
 └─────────────────────────┘     └─────────────────────────┘
             │                              │
             └──────────────┬───────────────┘
