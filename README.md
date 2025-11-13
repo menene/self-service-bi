@@ -31,12 +31,6 @@ Actualmente TechStore tiene sus datos dispersos en **múltiples sistemas**:
    - Analytics de comportamiento
    - Base de datos: PostgreSQL
 
-3. **Sistema Contable** (Cuentas por Pagar)
-   - Proveedores
-   - Órdenes de compra
-   - Pagos a proveedores
-   - Base de datos: CSV/Excel (legacy)
-
 ### 💡 La Solución: Self-Service BI
 
 Se implementará **Metabase** como plataforma de BI para:
